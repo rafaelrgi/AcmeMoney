@@ -38,6 +38,7 @@ ScaffoldingReadMe.txt
 
 # dotenv environment variables file
 .env
+env.sh
 
 # Others
 ~$*
@@ -55,3 +56,18 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# IDE
+# Default ignored files
+.idea/
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+/modules.xml
+/contentModel.xml
+/projectSettingsUpdater.xml
+/.idea.AcmeMoney.iml
+/queries/
+/dataSources/
+/dataSources.local.xml

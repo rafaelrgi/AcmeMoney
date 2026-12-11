@@ -1,0 +1,31 @@
+using AcmeMoney.Infra;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+var connStr = builder.Configuration.GetConnectionString("DefaultConnection") ??
+              throw new InvalidOperationException("DefaultConnection missing");
+
+builder.Services.AddDbContext<Db>(options => options.UseNpgsql(connStr));
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+else
+{
+    app.UseHttpsRedirection();
+}
+
+app.MapGet("/", () => "Hello there!").WithName("Home");
+
+
+
+app.Run();

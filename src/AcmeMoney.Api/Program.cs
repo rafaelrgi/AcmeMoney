@@ -1,4 +1,9 @@
+using AcmeMoney.Api.Endpoints;
+using AcmeMoney.Application.Interfaces;
+using AcmeMoney.Application.Services;
+using AcmeMoney.Domain.Interfaces;
 using AcmeMoney.Infra;
+using AcmeMoney.Infra.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +16,10 @@ var connStr = builder.Configuration.GetConnectionString("DefaultConnection") ??
               throw new InvalidOperationException("DefaultConnection missing");
 
 builder.Services.AddDbContext<Db>(options => options.UseNpgsql(connStr));
+
+// Application
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserAppService, UserAppService>();
 
 var app = builder.Build();
 
@@ -26,6 +35,6 @@ else
 
 app.MapGet("/", () => "Hello there!").WithName("Home");
 
-
+app.MapUserEndpoints();
 
 app.Run();

@@ -49,6 +49,9 @@ namespace AcmeMoney.Infra.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Ticker")
+                        .IsUnique();
+
                     b.ToTable("Assets");
                 });
 
@@ -237,10 +240,13 @@ namespace AcmeMoney.Infra.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

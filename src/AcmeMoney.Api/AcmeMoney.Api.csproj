@@ -17,6 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\AcmeMoney.Application\AcmeMoney.Application.csproj" />
       <ProjectReference Include="..\AcmeMoney.Infra\AcmeMoney.Infra.csproj" />
     </ItemGroup>
 

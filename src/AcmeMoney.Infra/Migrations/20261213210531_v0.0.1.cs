@@ -36,7 +36,7 @@ namespace AcmeMoney.Infra.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Name = table.Column<string>(type: "character varying(128)", maxLength: 128, nullable: false),
                     Email = table.Column<string>(type: "character varying(128)", maxLength: 128, nullable: false),
-                    Password = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: false)
+                    Password = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -183,6 +183,12 @@ namespace AcmeMoney.Infra.Migrations
                 column: "AssetId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Assets_Ticker",
+                table: "Assets",
+                column: "Ticker",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_PortfolioPositions_AssetId",
                 table: "PortfolioPositions",
                 column: "AssetId");
@@ -206,6 +212,12 @@ namespace AcmeMoney.Infra.Migrations
                 name: "IX_Transactions_PortfolioId",
                 table: "Transactions",
                 column: "PortfolioId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_Email",
+                table: "Users",
+                column: "Email",
+                unique: true);
         }
 
         /// <inheritdoc />

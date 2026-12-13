@@ -71,3 +71,4 @@ nunit-*.xml
 /queries/
 /dataSources/
 /dataSources.local.xml
+*.DotSettings.user

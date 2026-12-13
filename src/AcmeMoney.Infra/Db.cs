@@ -26,6 +26,21 @@ public sealed class Db(DbContextOptions<Db> options) : DbContext(options)
     /// <param name="modelBuilder">The builder used to construct the model.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            //using DataAnnotations.... entity.Property(x => x.Email).IsRequired().HasMaxLength(256);
+            entity.HasIndex(x => x.Email)
+                .IsUnique();
+        });
+
+        modelBuilder.Entity<Asset>(entity =>
+        {
+            entity.HasIndex(x => x.Ticker)
+                .IsUnique();
+        });
+
         modelBuilder.Entity<Portfolio>(entity =>
         {
             entity.HasOne(x => x.User)

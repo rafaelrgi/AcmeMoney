@@ -3,4 +3,13 @@
 GET {{Api_HostAddress}}/
 Accept: application/json
 
-###
+### Save User
+PUT {{Api_HostAddress}}/api/users
+Content-Type: application/json
+# Authorization: Bearer {{auth_token}}
+
+{
+  "name": "Darth Vader",
+  "email": "dv@sith.com",
+  "password": "1234"
+}

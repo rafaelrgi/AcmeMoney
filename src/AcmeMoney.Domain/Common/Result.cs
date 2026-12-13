@@ -48,7 +48,7 @@ public readonly record struct Result<T> where T : class
 {
     private Result(T? value, bool success, string? errorMessage)
     {
-        (Value, Success, ErrorMessage) = (value, success, errorMessage);
+        (Value, IsSuccess, ErrorMessage) = (value, success, errorMessage);
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ public readonly record struct Result<T> where T : class
     /// <summary>
     /// Gets a value indicating whether the operation succeeded.
     /// </summary>
-    public bool Success { get; }
+    public bool IsSuccess { get; }
 
     /// <summary>
     /// Gets the error description when the operation failed; otherwise <see langword="null"/>.

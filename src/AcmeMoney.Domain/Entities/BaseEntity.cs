@@ -8,11 +8,6 @@ namespace AcmeMoney.Domain.Entities;
 /// </summary>
 public class BaseEntity
 {
-    //TODO: use this code or remove it?
-    // public bool IsDeleted { get => DeletedAt != null; }
-    // public DateTime CreatedAt { get; set; }
-    // public DateTime? UpdatedAt { get; set; }
-    // public DateTime? DeletedAt { get; set; }
 
     /// <summary>
     /// Validates the entity using data annotation attributes
@@ -20,14 +15,14 @@ public class BaseEntity
     /// </summary>
     /// <param name="entity">The entity instance to validate.</param>
     /// <returns>A successful result when validation passes; otherwise, a failed result containing the validation errors.</returns>
-    public static Result Validate(object entity)
+    protected static Result Validate(object entity)
     {
         var results = new List<ValidationResult>();
         var context = new ValidationContext(entity, serviceProvider: null, items: null);
         if (Validator.TryValidateObject(entity, context, results, validateAllProperties: true))
             return Result.Ok();
 
-        var s = string.Join(" \r\n", results);
+        var s = string.Join(Environment.NewLine, results);
         if (string.IsNullOrWhiteSpace(s))
             s = "The object is invalid.";
         return Result.Fail(s);

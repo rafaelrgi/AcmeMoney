@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AcmeMoney.Infra.Migrations
 {
     [DbContext(typeof(Db))]
-    [Migration("20261211030824_v0.0.1")]
+    [Migration("20261213210531_v0.0.1")]
     partial class v001
     {
         /// <inheritdoc />
@@ -51,6 +51,9 @@ namespace AcmeMoney.Infra.Migrations
                         .HasColumnType("character varying(16)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Ticker")
+                        .IsUnique();
 
                     b.ToTable("Assets");
                 });
@@ -240,10 +243,13 @@ namespace AcmeMoney.Infra.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

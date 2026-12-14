@@ -53,6 +53,13 @@ public class UserAppService : IUserAppService
         }
     }
 
+    public async Task<Result<UserResponse[]>> GetUsers()
+    {
+        var rows = await _repository.FindAll();
+        var response = rows.Select(UserResponse.FromEntity).ToArray();
+        return Result<UserResponse[]>.Ok(response);
+    }
+
     private static bool IsInserting(User user)
     {
        return user.Id == 0;

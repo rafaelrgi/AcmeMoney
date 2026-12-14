@@ -6,4 +6,5 @@ public interface IUserRepository
 {
     Task<User?> FindByEmail(string email);
     Task<User> Save(User userValue);
+    Task<List<User>> FindAll();
 }

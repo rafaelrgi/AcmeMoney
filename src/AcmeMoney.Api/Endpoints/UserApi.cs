@@ -10,7 +10,23 @@ public static class UserApi
     public static IEndpointRouteBuilder MapUserEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapPut(ApiRoute, SaveUser); //TODO: .RequireAuthorization(); ???
+        app.MapGet(ApiRoute, GetUsers); //TODO: .RequireAuthorization(); ???
         return app;
+    }
+
+    private static async Task<IResult> GetUsers(IUserAppService service)
+    {
+        try
+        {
+            var result = await service.GetUsers();
+            return result.IsSuccess
+                ? Results.Ok(result.Value)
+                : Results.BadRequest($"Error: {result.ErrorMessage}");
+        }
+        catch (Exception e)
+        {
+            return Results.InternalServerError();
+        }
     }
 
     private static async Task<IResult> SaveUser(UserRequest request, IUserAppService service)

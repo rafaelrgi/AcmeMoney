@@ -1,3 +1,4 @@
+using AcmeMoney.Application.Dtos;
 using AcmeMoney.Domain.Entities;
 using AcmeMoney.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -23,4 +24,8 @@ public sealed class UserRepository(Db db) : IUserRepository
         return user;
     }
 
+    public async Task<List<User>> FindAll()
+    {
+        return await db.Users.AsQueryable().AsNoTracking().ToListAsync();
+    }
 }

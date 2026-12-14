@@ -13,3 +13,8 @@ Content-Type: application/json
   "email": "dv@sith.com",
   "password": "1234"
 }
+
+### List Users
+GET {{Api_HostAddress}}/api/users
+Content-Type: application/json
+# Authorization: Bearer {{auth_token}}

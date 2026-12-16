@@ -3,7 +3,7 @@
 GET {{Api_HostAddress}}/
 Accept: application/json
 
-### Save User
+### Create User
 PUT {{Api_HostAddress}}/api/users
 Content-Type: application/json
 # Authorization: Bearer {{auth_token}}
@@ -16,5 +16,23 @@ Content-Type: application/json
 
 ### List Users
 GET {{Api_HostAddress}}/api/users
+# Authorization: Bearer {{auth_token}}
+
+### Get User
+GET {{Api_HostAddress}}/api/users/5
+# Authorization: Bearer {{auth_token}}
+
+### Update User
+PUT {{Api_HostAddress}}/api/users
 Content-Type: application/json
+# Authorization: Bearer {{auth_token}}
+
+{
+  "id": 1,
+  "name": "Darth Vader",
+  "email": "dv@sith.com"
+}
+
+### Delete User
+DELETE {{Api_HostAddress}}/api/users/5
 # Authorization: Bearer {{auth_token}}

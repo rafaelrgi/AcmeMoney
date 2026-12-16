@@ -1,3 +1,4 @@
+using AcmeMoney.Api.Common;
 using AcmeMoney.Application.Dtos;
 using AcmeMoney.Application.Interfaces;
 
@@ -9,19 +10,21 @@ public static class UserApi
 
     public static IEndpointRouteBuilder MapUserEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPut(ApiRoute, SaveUser); //TODO: .RequireAuthorization(); ???
+        app.MapPut(ApiRoute, Save); //TODO: .RequireAuthorization(); ???
         app.MapGet(ApiRoute, GetUsers); //TODO: .RequireAuthorization(); ???
+        app.MapGet($"{ApiRoute}/{{id:long}}", GetUser); //TODO: .RequireAuthorization(); ???
+        app.MapDelete($"{ApiRoute}/{{id:long}}", Delete); //TODO: .RequireAuthorization(); ???
         return app;
     }
 
-    private static async Task<IResult> GetUsers(IUserAppService service)
+    private static async Task<IResult> Delete(long id, IUserAppService service)
     {
         try
         {
-            var result = await service.GetUsers();
+            var result = await service.Delete(id);
             return result.IsSuccess
-                ? Results.Ok(result.Value)
-                : Results.BadRequest($"Error: {result.ErrorMessage}");
+                ? Results.Ok()
+                : result.ToHttpError();
         }
         catch (Exception e)
         {
@@ -29,17 +32,48 @@ public static class UserApi
         }
     }
 
-    private static async Task<IResult> SaveUser(UserRequest request, IUserAppService service)
+    private static async Task<IResult> GetUsers(IUserAppService service)
     {
         try
         {
-            var result = await service.SaveUser(request);
-            if (!result.IsSuccess)
-                return Results.BadRequest($"Error: {result.ErrorMessage}");
+            var result = await service.Get();
+            return result.IsSuccess
+                ? Results.Ok(result.Value)
+                : result.ToHttpError();
+        }
+        catch (Exception e)
+        {
+            return Results.InternalServerError();
+        }
+    }
 
+    private static async Task<IResult> GetUser(long id, IUserAppService service)
+    {
+        try
+        {
+            var result = await service.Get(id);
+            return result.IsSuccess
+                ? Results.Ok(result.Value)
+                : result.ToHttpError();
+        }
+        catch (Exception e)
+        {
+            return Results.InternalServerError();
+        }
+    }
+
+    private static async Task<IResult> Save(UserRequest request, IUserAppService service)
+    {
+        try
+        {
+            var result = await service.Save(request);
+            if (!result.IsSuccess)
+                return result.ToHttpError();
+
+            var user = result.Value!;
             return request.Id == 0
-                ? Results.Created("Created", result.Value)
-                : Results.Ok();
+                ? Results.Created($"{ApiRoute}/{user?.Id}", user)
+                : Results.Ok(user);
         }
         catch (Exception e)
         {

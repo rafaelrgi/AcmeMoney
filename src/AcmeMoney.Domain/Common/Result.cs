@@ -1,6 +1,27 @@
 namespace AcmeMoney.Domain.Common;
 
 /// <summary>
+/// Defines standard error categories for failed operations.
+/// </summary>
+public enum ErrorCodes
+{
+    General = -1,
+    Validation,
+    Unauthorized,
+    Forbidden,
+    NotFound,
+    Conflict,
+    Failure
+}
+
+/// <summary>
+/// Represents the error details of a failed operation.
+/// </summary>
+/// <param name="Code">The category of the failure.</param>
+/// <param name="Message">The description of the failure.</param>
+public record Error(ErrorCodes Code = ErrorCodes.General, string? Message = null);
+
+/// <summary>
 /// Represents the outcome of an operation that does not produce a value.
 /// </summary>
 public record Result
@@ -11,44 +32,60 @@ public record Result
     public bool IsSuccess { get; }
 
     /// <summary>
-    /// Gets the error description when the operation failed; otherwise <see langword="null"/>.
+    /// Gets the error details when the operation failed; otherwise <see langword="null"/>.
     /// </summary>
-    public string? ErrorMessage { get; }
+    public Error? Error { get; }
 
-    private Result(bool isSuccess, string? errorMessage)
+    private Result(bool isSuccess, string? errorMessage = null, ErrorCodes? errorCode = null)
     {
-        if (!isSuccess && string.IsNullOrWhiteSpace(errorMessage) || isSuccess && ! string.IsNullOrWhiteSpace(errorMessage))
+        if (!isSuccess && string.IsNullOrWhiteSpace(errorMessage) || isSuccess && !string.IsNullOrWhiteSpace(errorMessage))
             throw new ArgumentNullException(nameof(errorMessage));
         IsSuccess = isSuccess;
-        ErrorMessage = errorMessage;
+        Error = IsSuccess ? null : new Error(errorCode ?? ErrorCodes.General, errorMessage ?? $"{errorCode}");
     }
 
     /// <summary>
     /// Creates a successful result.
     /// </summary>
     /// <returns>A result indicating success.</returns>
-    public static Result Ok() => new(true, null);
+    public static Result Ok() => new(true);
 
     /// <summary>
-    /// Creates a failed result with the specified error message.
+    /// Creates a failed result with the specified error message and error code.
     /// </summary>
     /// <param name="errorMessage">The description of the failure.</param>
+    /// <param name="errorCode">The category of the failure. Defaults to <see cref="ErrorCodes.General"/>.</param>
     /// <returns>A result indicating failure.</returns>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="errorMessage"/> is <see langword="null"/>, empty, or whitespace.
     /// </exception>
-    public static Result Fail(string errorMessage) => new(false, errorMessage);
+    public static Result Fail(string errorMessage, ErrorCodes errorCode = ErrorCodes.General)
+    {
+        return new Result(false, errorMessage, errorCode);
+    }
+
+    /// <summary>
+    /// Creates a failed result using the specified error code.
+    /// </summary>
+    /// <param name="errorCode">The category of the failure. Its name is used as the error message.</param>
+    /// <returns>A result indicating failure.</returns>
+    public static Result Fail(ErrorCodes errorCode)
+    {
+        return new Result(false, $"{errorCode}", errorCode);
+    }
 }
 
 /// <summary>
-/// Represents the outcome of an operation that either produces a value or fails with an error message.
+/// Represents the outcome of an operation that produces a value of type <typeparamref name="T"/> on success.
 /// </summary>
 /// <typeparam name="T">The reference type of the value produced on success.</typeparam>
 public readonly record struct Result<T> where T : class
 {
-    private Result(T? value, bool success, string? errorMessage)
+    private Result(T? value, bool success = true, string? errorMessage = null, ErrorCodes? errorCode = null)
     {
-        (Value, IsSuccess, ErrorMessage) = (value, success, errorMessage);
+        Value = value;
+        IsSuccess = success;
+        Error = IsSuccess ? null : new Error(errorCode ?? ErrorCodes.General, errorMessage ?? $"{errorCode}");
     }
 
     /// <summary>
@@ -62,9 +99,9 @@ public readonly record struct Result<T> where T : class
     public bool IsSuccess { get; }
 
     /// <summary>
-    /// Gets the error description when the operation failed; otherwise <see langword="null"/>.
+    /// Gets the error details when the operation failed; otherwise <see langword="null"/>.
     /// </summary>
-    public string? ErrorMessage { get; }
+    public Error? Error { get; }
 
     /// <summary>
     /// Creates a successful result containing the specified value.
@@ -75,20 +112,34 @@ public readonly record struct Result<T> where T : class
     public static Result<T> Ok(T value)
     {
         ArgumentNullException.ThrowIfNull(value);
-        return new Result<T>(value, true, null);
+        return new Result<T>(value);
     }
 
     /// <summary>
-    /// Creates a failed result with the specified error message.
+    /// Creates a failed result with the specified error message and error code.
     /// </summary>
     /// <param name="errorMessage">The description of the failure.</param>
-    /// <returns>A failed result containing <paramref name="errorMessage"/>.</returns>
-    /// <exception cref="ArgumentException">
-    /// Thrown when <paramref name="errorMessage"/> is <see langword="null"/>, empty, or whitespace.
+    /// <param name="errorCode">The category of the failure. Defaults to <see cref="ErrorCodes.General"/>.</param>
+    /// <returns>A failed result containing the specified error details.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when <paramref name="errorMessage"/> is <see langword="null"/>.
     /// </exception>
-    public static Result<T> Fail(string errorMessage)
+    /// <exception cref="ArgumentException">
+    /// Thrown when <paramref name="errorMessage"/> is empty or whitespace.
+    /// </exception>
+    public static Result<T> Fail(string? errorMessage, ErrorCodes errorCode = ErrorCodes.General)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(errorMessage);
-        return new Result<T>(null, false, errorMessage);
+        return new Result<T>(null, false, errorMessage, errorCode);
+    }
+
+    /// <summary>
+    /// Creates a failed result using the specified error code.
+    /// </summary>
+    /// <param name="errorCode">The category of the failure. Its name is used as the error message.</param>
+    /// <returns>A result indicating failure.</returns>
+    public static Result<T> Fail(ErrorCodes errorCode)
+    {
+        return new Result<T>(null, false, null, errorCode);
     }
 }

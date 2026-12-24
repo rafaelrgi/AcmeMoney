@@ -17,16 +17,13 @@ public class UserAppService : IUserAppService
 
     public async Task<Result<UserResponse>> Save(UserRequest request)
     {
-        var password = request.Password;
-        if (!string.IsNullOrEmpty(password))
-        {
-            if (!User.IsValidPassword(request.Password))
-                return Result<UserResponse>.Fail("Invalid password");
-            password = AuthService.HashPassword(request.Password);
-            // Fail-safe against unhashed/empty password before persistence
-            if (string.IsNullOrEmpty(password) || password == request.Password)
-                return Result<UserResponse>.Fail("Could not validate the password");
-        }
+        if (!User.IsValidPassword(request.Password))
+            return Result<UserResponse>.Fail("Invalid password");
+
+        var password = AuthService.HashPassword(request.Password);
+        // Fail-safe against unhashed/empty password before persistence
+        if (string.IsNullOrEmpty(password) || password == request.Password)
+            return Result<UserResponse>.Fail("Could not validate the password");
 
         var result = User.Create(
             request.Id,

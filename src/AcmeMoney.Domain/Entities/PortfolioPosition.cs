@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace AcmeMoney.Domain.Entities;
 
 /// <summary>
-/// Represents the current position of an asset within a portfolio.
+/// Represents the current position of an asset within a portfolio - snapshot
 /// </summary>
 public sealed class PortfolioPosition : BaseEntity
 {

@@ -20,7 +20,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\AcmeMoney.Application\AcmeMoney.Application.csproj" />
+      <ProjectReference Include="..\..\src\AcmeMoney.Application\AcmeMoney.Application.csproj" />
     </ItemGroup>
 
 </Project>

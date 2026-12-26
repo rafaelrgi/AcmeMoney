@@ -8,7 +8,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcmeMoney.Infra", "src\Acme
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcmeMoney.Api", "src\AcmeMoney.Api\AcmeMoney.Api.csproj", "{50654931-94E6-4740-92AC-40EDC389735F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcmeMoney.UnitTests", "src\AcmeMoney.UnitTests\AcmeMoney.UnitTests.csproj", "{F3574157-0DAB-42F6-8B7A-B2AB87C82EC6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcmeMoney.UnitTests", "tests\AcmeMoney.UnitTests\AcmeMoney.UnitTests.csproj", "{F3574157-0DAB-42F6-8B7A-B2AB87C82EC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcmeMoney.IntegrationTests", "tests\AcmeMoney.IntegrationTests\AcmeMoney.IntegrationTests.csproj", "{A7A6D918-9038-4DAF-AECD-EA82C743052E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{DC5C3BE9-4D00-496E-AE38-8B2FECF41FA7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -36,5 +40,13 @@ Global
 		{F3574157-0DAB-42F6-8B7A-B2AB87C82EC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F3574157-0DAB-42F6-8B7A-B2AB87C82EC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F3574157-0DAB-42F6-8B7A-B2AB87C82EC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7A6D918-9038-4DAF-AECD-EA82C743052E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7A6D918-9038-4DAF-AECD-EA82C743052E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7A6D918-9038-4DAF-AECD-EA82C743052E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7A6D918-9038-4DAF-AECD-EA82C743052E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A7A6D918-9038-4DAF-AECD-EA82C743052E} = {DC5C3BE9-4D00-496E-AE38-8B2FECF41FA7}
+		{F3574157-0DAB-42F6-8B7A-B2AB87C82EC6} = {DC5C3BE9-4D00-496E-AE38-8B2FECF41FA7}
 	EndGlobalSection
 EndGlobal

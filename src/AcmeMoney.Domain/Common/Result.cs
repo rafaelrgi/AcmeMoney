@@ -48,7 +48,10 @@ public record Result
     /// Creates a successful result.
     /// </summary>
     /// <returns>A result indicating success.</returns>
-    public static Result Ok() => new(true);
+    public static Result Ok()
+    {
+        return new Result(true);
+    }
 
     /// <summary>
     /// Creates a failed result with the specified error message and error code.

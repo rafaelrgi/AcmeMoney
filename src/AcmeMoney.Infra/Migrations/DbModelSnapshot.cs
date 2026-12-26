@@ -30,7 +30,7 @@ namespace AcmeMoney.Infra.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<int>("AssetClass")
+                    b.Property<int>("Class")
                         .HasColumnType("integer");
 
                     b.Property<string>("Currency")

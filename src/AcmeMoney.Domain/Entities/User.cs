@@ -19,7 +19,7 @@ public sealed class User : BaseEntity
     public static Result<User> Create(long id, string name, string email, string password)
     {
         if (id < 0)
-            throw new ArgumentException("Invalid user id");
+            throw new ArgumentException("Invalid id");
         if (string.IsNullOrEmpty(name))
             return Result<User>.Fail("Invalid name");
         if (string.IsNullOrEmpty(email) || !email.Contains('@') || !email.Contains('.'))

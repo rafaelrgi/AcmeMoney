@@ -20,6 +20,8 @@ builder.Services.AddDbContext<Db>(options => options.UseNpgsql(connStr));
 // Application
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserAppService, UserAppService>();
+builder.Services.AddScoped<IAssetRepository, AssetRepository>();
+builder.Services.AddScoped<IAssetAppService, AssetAppService>();
 
 var app = builder.Build();
 
@@ -36,5 +38,8 @@ else
 app.MapGet("/", () => "Hello there!").WithName("Home");
 
 app.MapUserEndpoints();
+app.MapAssetEndpoints();
 
 app.Run();
+
+public partial class Program { }

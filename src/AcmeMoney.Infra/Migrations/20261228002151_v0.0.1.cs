@@ -199,9 +199,10 @@ namespace AcmeMoney.Infra.Migrations
                 column: "PortfolioId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Portfolios_UserId",
+                name: "IX_Portfolios_UserId_Name",
                 table: "Portfolios",
-                column: "UserId");
+                columns: new[] { "UserId", "Name" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Transactions_AssetId",

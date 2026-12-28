@@ -125,8 +125,10 @@ public class AssetEndpointsTests : IClassFixture<CustomWebApplicationFactory>
         // Act
         var getResponse = await _client.GetAsync($"{Api}", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, getResponse.StatusCode);
-        var assets = await getResponse.Content.ReadFromJsonAsync<List<AssetResponse>>(
-            cancellationToken: TestContext.Current.CancellationToken);
+        var assets = await getResponse.Content.ReadFromJsonAsync<List<AssetResponse>>
+        (
+            cancellationToken: TestContext.Current.CancellationToken
+        );
 
         // Assert
         Assert.NotNull(assets);
@@ -139,6 +141,31 @@ public class AssetEndpointsTests : IClassFixture<CustomWebApplicationFactory>
         Assert.Equal(name, fetched.Name);
         Assert.Equal(assetClass, fetched.Class);
         Assert.Equal(currency, fetched.Currency);
+    }
+
+    [Fact]
+    public async Task Delete_WhenValid_ShouldRemoveOnlyTarget()
+    {
+        // Arrange
+        var saved1 = await Save(0, "Banco do Brasil", "BBAS3", "Stock", "BRL", HttpStatusCode.Created);
+        var saved2 = await Save(0, "BTG Pactual", "BPAC11", "Stock", "BRL", HttpStatusCode.Created);
+        Assert.NotNull(saved1);
+        Assert.NotNull(saved2);
+
+        // Act
+        var deleteResponse = await _client.DeleteAsync($"{Api}/{saved1.Id}", TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.OK, deleteResponse.StatusCode);
+
+        var dead = await _client.GetAsync($"{Api}/{saved1.Id}", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.NotFound, dead.StatusCode);
+
+        var fetched = await Get(saved2.Id);
+        Assert.NotNull(fetched);
+        Assert.Equal(saved2.Id, fetched.Id);
+        Assert.Equal("BPAC11", fetched.Ticker);
+        Assert.Equal("BTG Pactual", fetched.Name);
     }
 
     private async Task<AssetResponse?> Save(long id, string name, string ticker, string assetClass, string currency,

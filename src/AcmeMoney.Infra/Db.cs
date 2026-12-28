@@ -43,6 +43,8 @@ public sealed class Db(DbContextOptions<Db> options) : DbContext(options)
 
         modelBuilder.Entity<Portfolio>(entity =>
         {
+            entity.HasIndex(x => new { x.UserId, x.Name })
+                .IsUnique();
             entity.HasOne(x => x.User)
                 .WithMany()
                 .HasForeignKey(x => x.UserId)

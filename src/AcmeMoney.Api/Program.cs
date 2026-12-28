@@ -22,6 +22,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserAppService, UserAppService>();
 builder.Services.AddScoped<IAssetRepository, AssetRepository>();
 builder.Services.AddScoped<IAssetAppService, AssetAppService>();
+builder.Services.AddScoped<IPortfolioRepository, PortfolioRepository>();
+builder.Services.AddScoped<IPortfolioAppService, PortfolioAppService>();
 
 var app = builder.Build();
 
@@ -39,6 +41,7 @@ app.MapGet("/", () => "Hello there!").WithName("Home");
 
 app.MapUserEndpoints();
 app.MapAssetEndpoints();
+app.MapPortfolioEndpoints();
 
 app.Run();
 

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AcmeMoney.Infra.Migrations
 {
     [DbContext(typeof(Db))]
-    [Migration("20261213210531_v0.0.1")]
+    [Migration("20261228002151_v0.0.1")]
     partial class v001
     {
         /// <inheritdoc />
@@ -138,7 +138,8 @@ namespace AcmeMoney.Infra.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "Name")
+                        .IsUnique();
 
                     b.ToTable("Portfolios");
                 });
